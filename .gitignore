@@ -1,0 +1,35 @@
+# Python / ML
+venv/
+__pycache__/
+*.py[cod]
+*.pkl
+*.db
+*.log
+pipeline/logs/
+pipeline/queue.db*
+
+# Node / frontend
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+
+# Docker / local data (mounted, never committed)
+uploads/*
+!uploads/.gitkeep
+contract_Analyzer/uploads/*
+contract_Analyzer/faiss_data/*
+contract_Analyzer/data/multi_rag/*
+dataset/complaints.csv
+
+# Secrets & env
+.env
+*.pem
+*.key
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
