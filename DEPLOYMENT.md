@@ -33,7 +33,7 @@ starts after the local 7-layer audit + browser verification completes).
 |---|---|---|
 | `CELERY_BROKER_URL` / `CELERY_RESULT_BACKEND` | flask, celery | `redis://redis:6379/0` |
 | `MCP_SERVER_URL` | celery | `http://mcp_server:6000` |
-| `CORS_ORIGINS` | flask | `http://localhost:3000` |
+| `CORS_ORIGINS` | flask | `http://localhost:3006` |
 | `JWT_SECRET_KEY` | flask | dev-only fallback, REQUIRED in cloud |
 | `GROQ_API_KEY` / `GROQ_MODEL` | celery | model default `llama-3.3-70b-versatile` |
 | `NEXT_PUBLIC_API_URL` | frontend (build-arg) | `http://localhost:5000` |

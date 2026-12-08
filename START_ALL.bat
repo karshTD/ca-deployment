@@ -119,13 +119,13 @@ if not exist "%FE%\node_modules" (
   popd
 )
 start "ContractAnalyzer-Frontend" cmd /k "cd /d %FE% && npm run dev"
-call :wait_url "http://localhost:3000" "Frontend" 24
-start "" "http://localhost:3000"
+call :wait_url "http://localhost:3006" "Frontend" 24
+start "" "http://localhost:3006"
 
 echo.
 echo ================================================================
 echo  ALL SYSTEMS UP
-echo   Frontend : http://localhost:3000
+echo   Frontend : http://localhost:3006
 echo   Flask    : http://localhost:5000  ^(/upload, /status/^<id^>, /loan_stats^)
 echo   MCP      : http://localhost:6000  ^(/audit_contract_multi_rag, /query_legal_domain,
 echo                                        /run_financial_stress, /redressal_brief^)

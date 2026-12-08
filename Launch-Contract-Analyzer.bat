@@ -6,7 +6,7 @@ rem  Contract Analyzer - one double-click to launch the app:
 rem    1. Starts Docker Desktop if needed, waits for the engine
 rem    2. Starts backend  (redis + flask:5000 + celery + mcp:6000)
 rem    3. Waits until Flask + MCP answer, then starts the frontend
-rem    4. Opens http://localhost:3000 in your browser
+rem    4. Opens http://localhost:3006 in your browser
 rem  First run also seeds the frontend dependencies (npm install).
 rem  To stop everything, run STOP_ALL.bat
 rem =============================================================
@@ -62,14 +62,14 @@ if not exist "%FE%\.next\BUILD_ID" (
   popd
 )
 start "ContractAnalyzer-Frontend" cmd /k "cd /d %FE% && npm start"
-powershell -NoProfile -Command "$t=24; while ($t -gt 0) { try { $r = Invoke-WebRequest -UseBasicParsing 'http://localhost:3000' -TimeoutSec 5; if ($r.StatusCode -eq 200) { exit 0 } } catch {}; Start-Sleep 5; $t-- }; exit 1"
+powershell -NoProfile -Command "$t=24; while ($t -gt 0) { try { $r = Invoke-WebRequest -UseBasicParsing 'http://localhost:3006' -TimeoutSec 5; if ($r.StatusCode -eq 200) { exit 0 } } catch {}; Start-Sleep 5; $t-- }; exit 1"
 if errorlevel 1 ( echo [WARN] Frontend did not answer in time - check the Frontend window. ) else ( echo [OK] Frontend is up. )
-start "" "http://localhost:3000"
+start "" "http://localhost:3006"
 
 echo.
 echo ================================================================
 echo  APP IS RUNNING
-echo    App      : http://localhost:3000
+echo    App      : http://localhost:3006
 echo    Flask    : http://localhost:5000  (/upload, /status/^<id^>, /loan_stats)
 echo    MCP      : http://localhost:6000  (Multi-RAG audit + stress + brief)
 echo    Stop     : run STOP_ALL.bat (or close the Frontend window + docker stop)
