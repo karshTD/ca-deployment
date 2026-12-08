@@ -46,14 +46,22 @@ powershell -NoProfile -Command "$t=36; while ($t -gt 0) { try { $r = Invoke-Rest
 if errorlevel 1 ( echo [WARN] MCP Multi-RAG did not answer in time - continuing anyway. ) else ( echo [OK] MCP Multi-RAG is up. )
 
 echo.
-echo [4/4] Starting frontend ...
+echo [4/4] Starting frontend (production server - low memory) ...
 if not exist "%FE%\node_modules" (
   echo Installing frontend dependencies (one time) ...
   pushd "%FE%"
   call npm install
   popd
 )
-start "ContractAnalyzer-Frontend" cmd /k "cd /d %FE% && npm run dev"
+rem Production build uses far less RAM than the dev server.
+rem Rebuild only when the last build is missing or sources changed.
+if not exist "%FE%\.next\BUILD_ID" (
+  echo Building frontend (one time per code change) ...
+  pushd "%FE%"
+  call npm run build
+  popd
+)
+start "ContractAnalyzer-Frontend" cmd /k "cd /d %FE% && npm start"
 powershell -NoProfile -Command "$t=24; while ($t -gt 0) { try { $r = Invoke-WebRequest -UseBasicParsing 'http://localhost:3000' -TimeoutSec 5; if ($r.StatusCode -eq 200) { exit 0 } } catch {}; Start-Sleep 5; $t-- }; exit 1"
 if errorlevel 1 ( echo [WARN] Frontend did not answer in time - check the Frontend window. ) else ( echo [OK] Frontend is up. )
 start "" "http://localhost:3000"
